@@ -1,0 +1,247 @@
+{
+ "name": "w2_c3_no_tiger",
+ "format": "C",
+ "grade": "none",
+ "clips": [
+  {
+   "src": "broll/visual.mp4",
+   "in": 0.0,
+   "out": 23.4,
+   "audio": false,
+   "grade": "none"
+  }
+ ],
+ "captions": {
+  "style": "karaoke",
+  "words": "words.json",
+  "enabled": false
+ },
+ "titles": [
+  {
+   "type": "hook",
+   "text": "YOU MIGHT NOT",
+   "font": "condensed",
+   "color": "chalk",
+   "size": 140,
+   "y": 120,
+   "start": 0,
+   "end": 2.8
+  },
+  {
+   "type": "hook",
+   "text": "SEE A TIGER.",
+   "font": "condensed",
+   "color": "marigold",
+   "size": 175,
+   "y": 300,
+   "start": 0.1,
+   "end": 2.8
+  },
+  {
+   "type": "hook",
+   "text": "CORBETT, UNFILTERED \u00b7 3/3",
+   "font": "sans_semi",
+   "color": "chalk",
+   "size": 46,
+   "y": 510,
+   "start": 0.5,
+   "end": 2.8
+  },
+  {
+   "type": "hook",
+   "text": "NOBODY CAN",
+   "font": "condensed",
+   "color": "chalk",
+   "size": 140,
+   "y": 120,
+   "start": 2.8,
+   "end": 5.2
+  },
+  {
+   "type": "hook",
+   "text": "GUARANTEE ONE.",
+   "font": "condensed",
+   "color": "marigold",
+   "size": 150,
+   "y": 290,
+   "start": 2.9,
+   "end": 5.2
+  },
+  {
+   "type": "hook",
+   "text": "If someone does, they're lying.",
+   "font": "sans_semi",
+   "color": "chalk",
+   "size": 52,
+   "y": 480,
+   "start": 3.5,
+   "end": 5.2
+  },
+  {
+   "type": "hook",
+   "text": "GO ANYWAY.",
+   "font": "condensed",
+   "color": "marigold",
+   "size": 170,
+   "y": 120,
+   "start": 5.2,
+   "end": 7.2
+  },
+  {
+   "type": "hook",
+   "text": "HERE'S WHY:",
+   "font": "condensed",
+   "color": "chalk",
+   "size": 120,
+   "y": 320,
+   "start": 5.6,
+   "end": 7.2
+  },
+  {
+   "type": "hook",
+   "text": "01",
+   "font": "condensed",
+   "color": "marigold",
+   "size": 220,
+   "y": 100,
+   "start": 7.2,
+   "end": 9.4
+  },
+  {
+   "type": "hook",
+   "text": "FIRST LIGHT",
+   "font": "condensed",
+   "color": "chalk",
+   "size": 110,
+   "y": 360,
+   "start": 7.3,
+   "end": 9.4
+  },
+  {
+   "type": "hook",
+   "text": "02",
+   "font": "condensed",
+   "color": "marigold",
+   "size": 220,
+   "y": 100,
+   "start": 9.4,
+   "end": 11.4
+  },
+  {
+   "type": "hook",
+   "text": "ALARM CALLS",
+   "font": "condensed",
+   "color": "chalk",
+   "size": 110,
+   "y": 360,
+   "start": 9.5,
+   "end": 11.4
+  },
+  {
+   "type": "hook",
+   "text": "03",
+   "font": "condensed",
+   "color": "marigold",
+   "size": 220,
+   "y": 100,
+   "start": 11.4,
+   "end": 13.6
+  },
+  {
+   "type": "hook",
+   "text": "BIRDS YOU'VE NEVER SEEN",
+   "font": "condensed",
+   "color": "chalk",
+   "size": 90,
+   "y": 360,
+   "start": 11.5,
+   "end": 13.6
+  },
+  {
+   "type": "hook",
+   "text": "04",
+   "font": "condensed",
+   "color": "marigold",
+   "size": 220,
+   "y": 100,
+   "start": 13.6,
+   "end": 16.2
+  },
+  {
+   "type": "hook",
+   "text": "REAL SILENCE",
+   "font": "condensed",
+   "color": "chalk",
+   "size": 110,
+   "y": 360,
+   "start": 13.7,
+   "end": 16.2
+  },
+  {
+   "type": "hook",
+   "text": "AND WHEN THE TIGER",
+   "font": "condensed",
+   "color": "chalk",
+   "size": 110,
+   "y": 760,
+   "start": 16.3,
+   "end": 17.6
+  },
+  {
+   "type": "hook",
+   "text": "DOES SHOW UP\u2026",
+   "font": "condensed",
+   "color": "marigold",
+   "size": 110,
+   "y": 900,
+   "start": 16.7,
+   "end": 17.6
+  },
+  {
+   "type": "hook",
+   "text": "IT MEANS MORE.",
+   "font": "condensed",
+   "color": "marigold",
+   "size": 150,
+   "y": 120,
+   "start": 17.95,
+   "end": 20.4
+  },
+  {
+   "type": "hook",
+   "text": "BECAUSE IT WASN'T GUARANTEED.",
+   "font": "condensed",
+   "color": "chalk",
+   "size": 80,
+   "y": 300,
+   "start": 18.5,
+   "end": 20.4
+  },
+  {
+   "type": "hook",
+   "text": "COMMENT \"SAFARI\"",
+   "font": "condensed",
+   "color": "marigold",
+   "size": 150,
+   "y": 120,
+   "start": 20.4,
+   "end": 23.4
+  },
+  {
+   "type": "hook",
+   "text": "COME SEE THE WHOLE FOREST",
+   "font": "condensed",
+   "color": "chalk",
+   "size": 86,
+   "y": 300,
+   "start": 20.6,
+   "end": 23.4
+  }
+ ],
+ "music": {
+  "src": "sfx_bed.wav",
+  "start": 0,
+  "gain_db": 0,
+  "duck": false
+ }
+}

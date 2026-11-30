@@ -1,0 +1,187 @@
+{
+ "name": "w2_t1_sea_vs_jungle",
+ "format": "C",
+ "grade": "none",
+ "clips": [
+  {
+   "src": "broll/visual.mp4",
+   "in": 0.0,
+   "out": 20.8,
+   "audio": false,
+   "grade": "none"
+  }
+ ],
+ "captions": {
+  "style": "karaoke",
+  "words": "words.json",
+  "enabled": false
+ },
+ "titles": [
+  {
+   "type": "hook",
+   "text": "12 M UNDERWATER",
+   "font": "condensed",
+   "color": "chalk",
+   "size": 140,
+   "y": 150,
+   "start": 0,
+   "end": 2.6
+  },
+  {
+   "type": "hook",
+   "text": "VS",
+   "font": "condensed",
+   "color": "marigold",
+   "size": 150,
+   "y": 880,
+   "start": 0.3,
+   "end": 2.6
+  },
+  {
+   "type": "hook",
+   "text": "A TIGER 10 M AWAY",
+   "font": "condensed",
+   "color": "chalk",
+   "size": 120,
+   "y": 1010,
+   "start": 0.6,
+   "end": 2.6
+  },
+  {
+   "type": "hook",
+   "text": "SEA:",
+   "font": "condensed",
+   "color": "marigold",
+   "size": 150,
+   "y": 120,
+   "start": 2.6,
+   "end": 8.6
+  },
+  {
+   "type": "hook",
+   "text": "EVERYTHING SLOWS DOWN",
+   "font": "condensed",
+   "color": "chalk",
+   "size": 98,
+   "y": 310,
+   "start": 2.7,
+   "end": 6.4
+  },
+  {
+   "type": "hook",
+   "text": "YOU JUST BREATHE.",
+   "font": "condensed",
+   "color": "chalk",
+   "size": 110,
+   "y": 310,
+   "start": 6.4,
+   "end": 8.6
+  },
+  {
+   "type": "hook",
+   "text": "JUNGLE:",
+   "font": "condensed",
+   "color": "marigold",
+   "size": 150,
+   "y": 120,
+   "start": 8.6,
+   "end": 15.0
+  },
+  {
+   "type": "hook",
+   "text": "TOTAL SILENCE\u2026",
+   "font": "condensed",
+   "color": "chalk",
+   "size": 110,
+   "y": 310,
+   "start": 8.7,
+   "end": 10.6
+  },
+  {
+   "type": "hook",
+   "text": "\u2026THEN AN ALARM CALL.",
+   "font": "condensed",
+   "color": "chalk",
+   "size": 100,
+   "y": 310,
+   "start": 10.6,
+   "end": 12.6
+  },
+  {
+   "type": "hook",
+   "text": "THERE.",
+   "font": "condensed",
+   "color": "chalk",
+   "size": 200,
+   "y": 300,
+   "start": 12.65,
+   "end": 15.0
+  },
+  {
+   "type": "hook",
+   "text": "VERDICT:",
+   "font": "condensed",
+   "color": "chalk",
+   "size": 120,
+   "y": 120,
+   "start": 15.0,
+   "end": 18.2
+  },
+  {
+   "type": "hook",
+   "text": "THE TIGER.",
+   "font": "condensed",
+   "color": "marigold",
+   "size": 190,
+   "y": 270,
+   "start": 15.3,
+   "end": 18.2
+  },
+  {
+   "type": "hook",
+   "text": "SEA",
+   "font": "condensed",
+   "color": "marigold",
+   "size": 170,
+   "y": 150,
+   "start": 18.2,
+   "end": 20.8
+  },
+  {
+   "type": "hook",
+   "text": "OR",
+   "font": "condensed",
+   "color": "chalk",
+   "size": 120,
+   "y": 880,
+   "start": 18.4,
+   "end": 20.8
+  },
+  {
+   "type": "hook",
+   "text": "JUNGLE?",
+   "font": "condensed",
+   "color": "marigold",
+   "size": 170,
+   "y": 1000,
+   "start": 18.6,
+   "end": 20.8
+  },
+  {
+   "type": "hook",
+   "text": "TELL ME IN THE COMMENTS",
+   "font": "sans_semi",
+   "color": "chalk",
+   "size": 56,
+   "y": 1190,
+   "start": 19.0,
+   "end": 20.8
+  }
+ ],
+ "music": {
+  "src": "sfx_bed.wav",
+  "start": 0,
+  "gain_db": 0,
+  "duck": false
+ }
+}
