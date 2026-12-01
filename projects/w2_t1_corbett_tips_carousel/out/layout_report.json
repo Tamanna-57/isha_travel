@@ -1,0 +1,42 @@
+{
+ "1": {
+  "crop_loss": 0.0,
+  "headline_hidden": 0.035,
+  "headline_scale": 0.88
+ },
+ "2": {
+  "crop_loss": 0.0,
+  "headline_hidden": 0.0,
+  "headline_scale": 1.0
+ },
+ "3": {
+  "crop_loss": 0.0,
+  "headline_hidden": 0.0,
+  "headline_scale": 1.0
+ },
+ "4": {
+  "crop_loss": 0.0,
+  "headline_hidden": 0.0,
+  "headline_scale": 1.0
+ },
+ "5": {
+  "crop_loss": 0.0,
+  "headline_hidden": 0.143,
+  "headline_scale": 1.0
+ },
+ "6": {
+  "crop_loss": 0.0,
+  "headline_hidden": 0.0,
+  "headline_scale": 1.0
+ },
+ "7": {
+  "crop_loss": 0.0077,
+  "headline_hidden": 0.0,
+  "headline_scale": 1.0
+ },
+ "8": {
+  "crop_loss": 0.0,
+  "headline_hidden": 0.0,
+  "headline_scale": 1.0
+ }
+}
