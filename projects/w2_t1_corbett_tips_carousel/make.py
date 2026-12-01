@@ -14,23 +14,26 @@ MARI, WHITE = (246, 196, 69), (255, 255, 255)
 f = lambda n, s: ImageFont.truetype(str(F / n), s)
 ANTON, BODY, BODYB, ARROW = "Anton-Regular.ttf", "Poppins-Medium.ttf", "Poppins-SemiBold.ttf", "InterDisplay-SemiBold.ttf"
 
-# (photo, fx, fy, lift, text pos, number, headline, body)
+# v2 (Isha's feedback 1 Dec: no text on the animal, no animal cut off): every photo is shown WHOLE in the lower frame,
+# the text sits in its own band at the top, the edges are filled with a blurred, darkened copy of the same photo.
+# (photo, lift, number, headline, body)
 SLIDES = [
-    (L1 / "tiger_road.jpg", 0.5, 0.42, None, "cover", None, None, None),
-    (L1 / "misty_tiger.jpg", 0.5, 0.65, None, "top", "01", "IT'S NOT ONE PARK.",
+    (L1 / "tiger_walk.jpg", None, "cover", None, None),
+    (L1 / "misty_tiger.jpg", None, "01", "IT'S NOT ONE PARK.",
      "Corbett is split into safari zones: Dhikala, Bijrani, Jhirna, Dhela, Durga Devi and more. Each one feels like a different jungle."),
-    (L1 / "kingfisher_moss.jpg", 0.66, 0.5, (1.45, 1.6), "top", "02", "BOOK EARLY.",
+    (L1 / "kingfisher_moss.jpg", (1.45, 1.6), "02", "BOOK EARLY.",
      "Jeep permits per zone are limited and go fast. Book only on the official site: corbettonline.uk.gov.in"),
-    (T1 / "kite.jpg", 0.5, 0.62, None, "top", "03", "CHECK THE SEASON.",
+    (T1 / "kite.jpg", None, "03", "CHECK THE SEASON.",
      "Most zones close for the monsoon, mid-June to mid-November. Jhirna and Dhela stay open all year."),
-    (L1 / "dholes.jpg", 0.42, 0.6, None, "top", "04", "PACK FOR A COLD JEEP.",
+    (L1 / "dholes.jpg", None, "04", "PACK FOR A COLD JEEP.",
      "Winter mornings in an open jeep are freezing. Layers, cap, gloves, a scarf for the dust."),
-    (T1 / "kingfisher_fish.jpg", 0.6, 0.55, (1.3, 1.35), "bottom", "05", "LOOK BEYOND THE TIGER.",
+    (T1 / "kingfisher_fish.jpg", (1.3, 1.35), "05", "LOOK BEYOND THE TIGER.",
      "Hundreds of kinds of birds, elephants, deer, even gharials in the Ramganga river."),
-    (L1 / "jackal.jpg", 0.56, 0.42, None, "bottom", "06", "LISTEN.",
+    (L1 / "jackal.jpg", None, "06", "LISTEN.",
      "A barking deer's alarm call often means a tiger or leopard is close. Engine off. Stay quiet. Wait."),
-    (L1 / "tiger_leaves.jpg", 0.5, 0.35, None, "cta", None, None, None),
+    (L1 / "tiger_road.jpg", None, "cta", None, None),
 ]
+BOX_TOP, BOX_BOT = 500, 1272          # whole-photo frame; text band above it, footer below
 
 def cover_crop(im, fx, fy):
     s = max(W / im.width, H / im.height); im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
@@ -62,33 +65,39 @@ def stack(d, y, lines):
         d.text((M, y), txt, font=f(ANTON, size), fill=col); y += int(size * 1.05)
     return y
 
+def framed(im):
+    """whole photo, contained in the frame; background = blurred dark cover-crop of the same photo"""
+    from PIL import ImageFilter
+    bg = cover_crop(im, 0.5, 0.5).filter(ImageFilter.GaussianBlur(40))
+    bg = Image.fromarray((np.asarray(bg).astype(np.float32) * 0.32).astype(np.uint8))
+    bw, bh = W, BOX_BOT - BOX_TOP
+    s = min(bw / im.width, bh / im.height); ph = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
+    bg.paste(ph, ((W - ph.width) // 2, BOX_TOP + (bh - ph.height) // 2))
+    return bg
+
 def slide(k, spec):
-    path, fx, fy, lift, pos, num, head, body = spec
+    path, lift, num, head, body = spec
     im = Image.open(path).convert("RGB")
     if lift: g, s = lift; im = im.point(lambda v: int(255 * (v / 255) ** (1 / g))); im = ImageEnhance.Color(im).enhance(s)
-    im = cover_crop(im, fx, fy)
-    if pos == "cover":
-        im = gradient(gradient(im, "bottom", 0.9, 0.55), "top", 0.5, 0.2); d = ImageDraw.Draw(im)
-        d.text((M, M), "SAVE THIS FOR YOUR TRIP", font=f(BODYB, 30), fill=MARI)
-        stack(d, 790, [("PLANNING YOUR FIRST", WHITE, 92), ("JIM CORBETT", MARI, 150), ("SAFARI?", MARI, 150)])
-        d.text((M, H - 66), "read this first", font=f(BODYB, 30), fill=WHITE)
-        d.text((M + d.textlength("read this first", font=f(BODYB, 30)) + 16, H - 70), "→", font=f(ARROW, 32), fill=WHITE)
+    im = framed(im); d = ImageDraw.Draw(im)
+    if num == "cover":
+        d.text((M, 70), "SAVE THIS FOR YOUR TRIP", font=f(BODYB, 30), fill=MARI)
+        stack(d, 128, [("PLANNING YOUR FIRST", WHITE, 86), ("JIM CORBETT SAFARI?", MARI, 112)])
+        d.text((M, 360), "read this first", font=f(BODYB, 32), fill=WHITE)
+        d.text((M + d.textlength("read this first", font=f(BODYB, 32)) + 16, 356), "→", font=f(ARROW, 34), fill=WHITE)
         return im
-    if pos == "cta":
-        im = gradient(gradient(im, "bottom", 0.92, 0.62), "top", 0.3, 0.15); d = ImageDraw.Draw(im)
-        y = stack(d, 700, [("WANT TO GO", WHITE, 130), ("WITH ME?", MARI, 150)]) + 20
-        for line in wrap(d, "I'm going to Corbett with @lostandfree this season. Comment SAFARI and I'll send you the details.", f(BODY, 38), W - 2 * M):
-            d.text((M, y), line, font=f(BODY, 38), fill=WHITE); y += 54
+    if num == "cta":
+        y = stack(d, 70, [("WANT TO GO", WHITE, 104), ("WITH ME?", MARI, 120)]) + 30
+        for line in wrap(d, "I'm going to Corbett with @lostandfree this season. Comment SAFARI and I'll send you the details.", f(BODY, 34), W - 2 * M):
+            d.text((M, y), line, font=f(BODY, 34), fill=WHITE); y += 48
         return im
-    im = gradient(im, pos, 0.92, 0.66)
-    if pos == "top": im = gradient(im, "bottom", 0.5, 0.15)
-    d = ImageDraw.Draw(im); bf = f(BODY, 38); bl = wrap(d, body, bf, W - 2 * M)
-    hs = 104 if len(head) <= 16 else 86
-    block = 150 + int(hs * 1.08) + 20 + len(bl) * 54
-    y = M if pos == "top" else H - 110 - block
-    d.text((M, y), num, font=f(ANTON, 140), fill=MARI); y += 150
-    d.text((M, y), head, font=f(ANTON, hs), fill=WHITE); y += int(hs * 1.08) + 20
-    for line in bl: d.text((M, y), line, font=bf, fill=WHITE); y += 54
+    hs = 92 if len(head) <= 18 else 78
+    d.text((M, 70), num, font=f(ANTON, hs), fill=MARI)
+    d.text((M + d.textlength(num + "  ", font=f(ANTON, hs)), 70), head, font=f(ANTON, hs), fill=WHITE)
+    y = 70 + int(hs * 1.12) + 18
+    for line in wrap(d, body, f(BODY, 36), W - 2 * M):
+        d.text((M, y), line, font=f(BODY, 36), fill=WHITE); y += 50
+    assert y < BOX_TOP - 10, (k, y)
     return im
 
 if __name__ == "__main__":

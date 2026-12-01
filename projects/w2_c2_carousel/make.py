@@ -63,6 +63,17 @@ def footer(d, k, n):
         d.text((x, H - 66), "→", font=f(ARROW, 30), fill=(255, 255, 255, 230), anchor="ra"); x -= 52
     d.text((x, H - 62), f"{k}/{n}", font=fs, fill=(255, 255, 255, 230), anchor="ra")
 
+BOX_TOP, BOX_BOT = 520, 1272
+
+def framed(im):
+    """whole photo contained in the lower frame; edges = blurred, darkened copy of the same photo"""
+    from PIL import ImageFilter
+    bg = cover_crop(im, 0.5, 0.5).filter(ImageFilter.GaussianBlur(40))
+    bg = Image.fromarray((np.asarray(bg).astype(np.float32) * 0.32).astype(np.uint8))
+    bh = BOX_BOT - BOX_TOP; sc = min(W / im.width, bh / im.height)
+    ph = im.resize((round(im.width * sc), round(im.height * sc)), Image.LANCZOS)
+    bg.paste(ph, ((W - ph.width) // 2, BOX_TOP + (bh - ph.height) // 2)); return bg
+
 def slide(k, spec):
     path, fx, fy, lift, pos, kick, head, body, note = spec
     im = Image.open(path).convert("RGB")
@@ -77,31 +88,29 @@ def slide(k, spec):
         for line in ("Come for the tiger.", "Fall for the whole forest."): d.text((M, y), line, font=hf, fill=GOLD); y += 86
         d.text((M, y + 24), "Save this  ·  Comment SAFARI for the link", font=f(BODY, 38), fill=WHITE)
         return im
-    im = cover_crop(im, fx, fy)
+    im = framed(im)                                          # v2: whole photo, text never on the animal (Isha, 1 Dec)
     if pos == "cover":
-        im = gradient(im, "bottom", 0.92, 0.5)
-        im = gradient(im, "top", 0.6, 0.2)
         d = ImageDraw.Draw(im)
-        d.text((M, M), "CORBETT, UNFILTERED  ·  2/3", font=f(BODYB, 30), fill=MARI)
-        y = 752
-        for txt, col, size in (("WE CELEBRATE", WHITE, 112), ("TIGER NUMBERS.", WHITE, 112), ("BUT IS THE", MARI, 112), ("FOREST OK?", MARI, 112)):
-            d.text((M, y), txt, font=f(ANTON, size), fill=col); y += 118
-        d.text((M, H - 66), "the uncomfortable truth", font=f(BODYB, 30), fill=WHITE)
-        d.text((M + d.textlength("the uncomfortable truth", font=f(BODYB, 30)) + 16, H - 70), "→", font=f(ARROW, 32), fill=WHITE)
+        d.text((M, 66), "CORBETT, UNFILTERED  ·  2/3", font=f(BODYB, 30), fill=MARI)
+        y = 118
+        for txt, col, size in (("WE CELEBRATE TIGER NUMBERS.", WHITE, 76), ("BUT IS THE FOREST OK?", MARI, 104)):
+            for line in wrap(d, txt, f(ANTON, size), W - 2 * M):
+                d.text((M, y), line, font=f(ANTON, size), fill=col); y += int(size * 1.08)
+        d.text((M, y + 14), "the uncomfortable truth", font=f(BODYB, 30), fill=WHITE)
+        d.text((M + d.textlength("the uncomfortable truth", font=f(BODYB, 30)) + 16, y + 10), "→", font=f(ARROW, 32), fill=WHITE)
+        assert y + 60 < BOX_TOP, y
         return im
-    im = gradient(im, pos, 0.88, 0.66)
-    if pos == "bottom": im = gradient(im, "top", 0.0, 0.1)
-    else: im = gradient(im, "bottom", 0.55, 0.16)              # keeps the footer legible
     d = ImageDraw.Draw(im)
     hf, bf, kf = f(SERIF, 72 if len(head) < 26 else 62), f(BODY, 38), f(BODYB, 28)
     hl = wrap(d, head, hf, W - 2 * M)
     block = (44 if kick else 0) + len(hl) * int(hf.size * 1.18) + 24 + len(body) * 54 + (50 if note else 0)
-    y = M + 10 if pos == "top" else H - 110 - block
+    y = 66
     if kick: d.text((M, y), kick, font=kf, fill=GOLD); y += 44
     for line in hl: d.text((M, y), line, font=hf, fill=GOLD); y += int(hf.size * 1.18)
     y += 24
     for line in body: d.text((M, y), line, font=bf, fill=WHITE); y += 54
-    if note: d.text((M, y + 14), note, font=f(BODY, 24), fill=(235, 235, 235))
+    if note: d.text((M, y + 6), note, font=f(BODY, 24), fill=(235, 235, 235)); y += 40
+    assert y < BOX_TOP, (k, y)
     return im
 
 if __name__ == "__main__":
