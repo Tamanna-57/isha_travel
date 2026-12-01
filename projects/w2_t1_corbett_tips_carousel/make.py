@@ -14,26 +14,27 @@ MARI, WHITE = (246, 196, 69), (255, 255, 255)
 f = lambda n, s: ImageFont.truetype(str(F / n), s)
 ANTON, BODY, BODYB, ARROW = "Anton-Regular.ttf", "Poppins-Medium.ttf", "Poppins-SemiBold.ttf", "InterDisplay-SemiBold.ttf"
 
-# v2 (Isha's feedback 1 Dec: no text on the animal, no animal cut off): every photo is shown WHOLE in the lower frame,
-# the text sits in its own band at the top, the edges are filled with a blurred, darkened copy of the same photo.
-# (photo, lift, number, headline, body)
+# v3 (Isha's voice notes 1 Dec): real full-bleed photos (no blurred background); text placed on empty parts of the
+# photo; every animal whole and never under text. Enforced by lib/carousel_layout.check() at build time.
+import sys; sys.path.insert(0, str(ROOT / "projects/lib")); import carousel_layout as CL
+L3 = ROOT / "projects/w1_l3_pov/broll"
+# (photo, text side, lift, number, headline, body)
 SLIDES = [
-    (L1 / "tiger_walk.jpg", None, "cover", None, None),
-    (L1 / "misty_tiger.jpg", None, "01", "IT'S NOT ONE PARK.",
+    (L1 / "tiger_road.jpg", "top", None, "cover", None, None),
+    (L1 / "misty_tiger.jpg", "top", None, "01", "IT'S NOT ONE PARK.",
      "Corbett is split into safari zones: Dhikala, Bijrani, Jhirna, Dhela, Durga Devi and more. Each one feels like a different jungle."),
-    (L1 / "kingfisher_moss.jpg", (1.45, 1.6), "02", "BOOK EARLY.",
+    (L1 / "kingfisher_moss.jpg", "top", (1.45, 1.6), "02", "BOOK EARLY.",
      "Jeep permits per zone are limited and go fast. Book only on the official site: corbettonline.uk.gov.in"),
-    (T1 / "kite.jpg", None, "03", "CHECK THE SEASON.",
+    (L3 / "dawn_src.jpg", "top", (1.1, 1.1), "03", "CHECK THE SEASON.",
      "Most zones close for the monsoon, mid-June to mid-November. Jhirna and Dhela stay open all year."),
-    (L1 / "dholes.jpg", None, "04", "PACK FOR A COLD JEEP.",
+    (T1 / "duck.jpg", "bottom", (1.1, 1.05), "04", "PACK FOR A COLD JEEP.",
      "Winter mornings in an open jeep are freezing. Layers, cap, gloves, a scarf for the dust."),
-    (T1 / "kingfisher_fish.jpg", (1.3, 1.35), "05", "LOOK BEYOND THE TIGER.",
+    (T1 / "littlebird.jpg", "bottom", None, "05", "LOOK BEYOND THE TIGER.",
      "Hundreds of kinds of birds, elephants, deer, even gharials in the Ramganga river."),
-    (L1 / "jackal.jpg", None, "06", "LISTEN.",
+    (T1 / "mongoose.jpg", "top", None, "06", "LISTEN.",
      "A barking deer's alarm call often means a tiger or leopard is close. Engine off. Stay quiet. Wait."),
-    (L1 / "tiger_road.jpg", None, "cta", None, None),
+    (L1 / "tiger_lookup.jpg", "top", None, "cta", None, None),
 ]
-BOX_TOP, BOX_BOT = 500, 1272          # whole-photo frame; text band above it, footer below
 
 def cover_crop(im, fx, fy):
     s = max(W / im.width, H / im.height); im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
@@ -54,57 +55,66 @@ def wrap(d, text, font, maxw):
         else: out.append(line); line = w
     return out + [line]
 
-def footer(d, k, n):
-    fs = f(BODYB, 28); d.text((M, H - 64), "@travelwithisha", font=fs, fill=WHITE)
+def footer(d, k, n, right=False):
+    fs = f(BODYB, 28); out = []
     x = W - M
-    if k < n: d.text((x, H - 68), "→", font=f(ARROW, 30), fill=WHITE, anchor="ra"); x -= 52
-    d.text((x, H - 64), f"{k}/{n}", font=fs, fill=WHITE, anchor="ra")
+    if right:   # animal reaches the bottom-left corner: keep only the page number (bottom-right, clear of it)
+        pass
+    else:
+        d.text((M, H - 64), "@travelwithisha", font=fs, fill=WHITE); out.append(d.textbbox((M, H - 64), "@travelwithisha", font=fs))
+    if k < n: d.text((x, H - 68), "→", font=f(ARROW, 30), fill=WHITE, anchor="ra"); out.append(d.textbbox((x, H - 68), "→", font=f(ARROW, 30), anchor="ra")); x -= 52
+    d.text((x, H - 64), f"{k}/{n}", font=fs, fill=WHITE, anchor="ra"); out.append(d.textbbox((x, H - 64), f"{k}/{n}", font=fs, anchor="ra"))
+    return out
 
 def stack(d, y, lines):
     for txt, col, size in lines:
         d.text((M, y), txt, font=f(ANTON, size), fill=col); y += int(size * 1.05)
     return y
 
-def framed(im):
-    """whole photo, contained in the frame; background = blurred dark cover-crop of the same photo"""
-    from PIL import ImageFilter
-    bg = cover_crop(im, 0.5, 0.5).filter(ImageFilter.GaussianBlur(40))
-    bg = Image.fromarray((np.asarray(bg).astype(np.float32) * 0.32).astype(np.uint8))
-    bw, bh = W, BOX_BOT - BOX_TOP
-    s = min(bw / im.width, bh / im.height); ph = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
-    bg.paste(ph, ((W - ph.width) // 2, BOX_TOP + (bh - ph.height) // 2))
-    return bg
-
 def slide(k, spec):
-    path, lift, num, head, body = spec
-    im = Image.open(path).convert("RGB")
-    if lift: g, s = lift; im = im.point(lambda v: int(255 * (v / 255) ** (1 / g))); im = ImageEnhance.Color(im).enhance(s)
-    im = framed(im); d = ImageDraw.Draw(im)
+    path, side, lift, num, head, body = spec
+    im, animal = CL.place(path, side, lift)
+    boxes = []
+    def T(xy, txt, font, fill, **kw):
+        d.text(xy, txt, font=font, fill=fill, **kw); boxes.append(d.textbbox(xy, txt, font=font, **kw))
+    lines = []                                   # (text, font, colour, gap after)
     if num == "cover":
-        d.text((M, 70), "SAVE THIS FOR YOUR TRIP", font=f(BODYB, 30), fill=MARI)
-        stack(d, 128, [("PLANNING YOUR FIRST", WHITE, 86), ("JIM CORBETT SAFARI?", MARI, 112)])
-        d.text((M, 360), "read this first", font=f(BODYB, 32), fill=WHITE)
-        d.text((M + d.textlength("read this first", font=f(BODYB, 32)) + 16, 356), "→", font=f(ARROW, 34), fill=WHITE)
-        return im
-    if num == "cta":
-        y = stack(d, 70, [("WANT TO GO", WHITE, 104), ("WITH ME?", MARI, 120)]) + 30
-        for line in wrap(d, "I'm going to Corbett with @lostandfree this season. Comment SAFARI and I'll send you the details.", f(BODY, 34), W - 2 * M):
-            d.text((M, y), line, font=f(BODY, 34), fill=WHITE); y += 48
-        return im
-    hs = 92 if len(head) <= 18 else 78
-    d.text((M, 70), num, font=f(ANTON, hs), fill=MARI)
-    d.text((M + d.textlength(num + "  ", font=f(ANTON, hs)), 70), head, font=f(ANTON, hs), fill=WHITE)
-    y = 70 + int(hs * 1.12) + 18
-    for line in wrap(d, body, f(BODY, 36), W - 2 * M):
-        d.text((M, y), line, font=f(BODY, 36), fill=WHITE); y += 50
-    assert y < BOX_TOP - 10, (k, y)
-    return im
+        lines = [("SAVE THIS FOR YOUR TRIP", f(BODYB, 26), MARI, 6), ("PLANNING YOUR FIRST", f(ANTON, 62), WHITE, 0),
+                 ("JIM CORBETT SAFARI?", f(ANTON, 84), MARI, 0)]
+    elif num == "cta":
+        lines = [("WANT TO GO WITH ME?", f(ANTON, 80), MARI, 10), ("Comment SAFARI for the details.", f(BODY, 32), WHITE, 0)]
+    else:
+        hs = 92 if len(head) <= 18 else 78
+        lines = [(num + "  " + head, f(ANTON, hs), WHITE, 14)]
+        dd = ImageDraw.Draw(im)
+        lines += [(l, f(BODY, 36), WHITE, 8) for l in wrap(dd, body, f(BODY, 36), W - 2 * M)]
+    heights = [ImageDraw.Draw(im).textbbox((0, 0), t, font=fo)[3] + g for t, fo, c, g in lines]
+    total = sum(heights)
+    y = 50 if side == "top" else H - 110 - total
+    im = CL.shade(im, side, total + 80); d = ImageDraw.Draw(im)
+    for (t, fo, c, g), hgt in zip(lines, heights):
+        if num not in ("cover", "cta") and t.startswith(num + "  "):       # two-tone: number marigold, headline white
+            T((M, y), num, fo, MARI); T((M + d.textlength(num + "  ", font=fo), y), t[len(num) + 2:], fo, WHITE)
+        elif t.endswith("→"):
+            T((M, y), t[:-1].rstrip(), fo, c); T((M + d.textlength(t[:-1].rstrip() + "  ", font=fo), y - 4), "→", f(ARROW, 34), c)
+        else:
+            T((M, y), t, fo, c)
+        y += hgt
+    return im, animal, boxes
 
 if __name__ == "__main__":
     imgs = []
     for k, spec in enumerate(SLIDES, 1):
-        im = slide(k, spec)
-        if k > 1: footer(ImageDraw.Draw(im), k, len(SLIDES))
+        im, animal, boxes = slide(k, spec)
+        if k > 1:
+            right = animal is not None and animal[0] < 340 and animal[3] > H - 90
+            boxes += footer(ImageDraw.Draw(im), k, len(SLIDES), right)
+        else:
+            d = ImageDraw.Draw(im); fo = f(BODYB, 32); t = "read this first"
+            x = W - M - d.textlength(t + "  ", font=fo) - 34
+            d.text((x, H - 70), t, font=fo, fill=WHITE); boxes.append(d.textbbox((x, H - 70), t, font=fo))
+            d.text((W - M, H - 74), "→", font=f(ARROW, 34), fill=WHITE, anchor="ra"); boxes.append(d.textbbox((W - M, H - 74), "→", font=f(ARROW, 34), anchor="ra"))
+        CL.check(f"slide {k} ({spec[0].name})", animal, boxes)
         im.save(P / f"out/Corbett_tips_slide_{k}.png"); imgs.append(im)
     imgs[0].save(P / "out/Corbett_tips_carousel.pdf", save_all=True, append_images=imgs[1:], resolution=150)
     sheet = Image.new("RGB", (270 * 8, 338)); [sheet.paste(i.resize((270, 338)), (270 * j, 0)) for j, i in enumerate(imgs)]
