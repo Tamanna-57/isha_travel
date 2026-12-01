@@ -26,7 +26,7 @@ SLIDES = [
     (L1 / "jackal.jpg", 0.56, 0.40, None, "bottom", "THE UNCOMFORTABLE PART", "More tigers, same forest.",
      ["can mean more conflict with the", "villages at its edge."], None),
     (L1 / "kingfisher_moss.jpg", 0.69, 0.62, (1.45, 1.6), "top", "WHAT WE DO", "We watch the whole forest.",
-     ["•  Small groups: only 4 seats a jeep", "•  We never chase or crowd a sighting.", "    We wait.", "•  Every sighting counts,", "    from kingfisher to dhole"], None),
+     ["•  Small groups only", "•  We never chase or crowd a sighting.", "    We wait.", "•  Every sighting counts,", "    from kingfisher to dhole"], None),
     (T1 / "nightjar.jpg", 0.5, 0.5, None, "fit", None, "Come for the tiger.\nFall for the whole forest.",
      ["Save this  ·  Comment SAFARI for the link"], None),
 ]

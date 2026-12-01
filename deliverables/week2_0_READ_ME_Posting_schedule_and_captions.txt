@@ -8,6 +8,12 @@ text-led versions: Isha's own photos and dive clips, on-screen story text and re
 The videos in this folder are 720p review copies; full-quality files are sent separately for posting.
 
 ────────────────────────────────
+0 · TODAY · Carousel (8 slides) · "Planning your first Jim Corbett safari?"
+Planned: Tue 1 Dec, 7:00 PM · @travelwithisha · replaces the sea-vs-jungle reel today
+Slides, PDF and caption are in folder 0_TODAY. Tips: safari zones · book early on the official site (corbettonline.uk.gov.in) ·
+most zones close mid-June to mid-November, Jhirna and Dhela open all year · pack for a cold jeep · look beyond the tiger · listen.
+
+────────────────────────────────
 1 · W2-C1 · Reel · "Before it was Jim Corbett…" · Corbett, unfiltered 1/3
 Planned: Mon 30 Nov, 7:30 PM · @lostandfree, Collab with @travelwithisha · 21 s
 On screen: 1936 · India's first national park · Hailey National Park → Ramganga → Corbett · Who was Jim Corbett? ·
@@ -29,7 +35,7 @@ The renaming years differ between sources, so the reel names Ramganga and Corbet
 
 ────────────────────────────────
 2 · W2-T1 · Reel · "12 m underwater vs a tiger 10 m away" (sound on)
-Planned: Tue 1 Dec, 7:00 PM · @travelwithisha · 21 s
+Moved from Tue 1 Dec → suggested Thu 3 Dec, 7:00 PM · @travelwithisha · 21 s
 On screen: 12 M UNDERWATER vs A TIGER 10 M AWAY · Sea: everything slows down · you just breathe ·
 Jungle: total silence… then an alarm call · THERE. · Verdict: the tiger · SEA or JUNGLE?
 
@@ -50,7 +56,7 @@ Isha to confirm: the "tiger 10 m away" moment and the verdict are true to her.
 3 · W2-C2 · Carousel (8 slides) · "We celebrate tiger numbers. But is the forest OK?" · Corbett, unfiltered 2/3
 Planned: Wed 2 Dec, 1:00 PM · @lostandfree, Collab with @travelwithisha
 Slides 1–8 (upload in order), the PDF and the caption are in folder 3.
-Lost & Free to approve slides 5–7.
+Lost & Free to approve slides 5–7 (slide 7 says "small groups only"; add the exact group size if they want it).
 
 ────────────────────────────────
 4 · W2-C3 · Reel · "You might not see a tiger. Go anyway." · Corbett, unfiltered 3/3

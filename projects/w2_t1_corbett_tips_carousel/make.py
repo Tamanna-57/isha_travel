@@ -28,7 +28,7 @@ SLIDES = [
     (T1 / "kingfisher_fish.jpg", 0.6, 0.55, (1.3, 1.35), "bottom", "05", "LOOK BEYOND THE TIGER.",
      "Hundreds of kinds of birds, elephants, deer, even gharials in the Ramganga river."),
     (L1 / "jackal.jpg", 0.56, 0.42, None, "bottom", "06", "LISTEN.",
-     "A barking deer's alarm call usually means a tiger or leopard is close. Engine off. Stay quiet. Wait."),
+     "A barking deer's alarm call often means a tiger or leopard is close. Engine off. Stay quiet. Wait."),
     (L1 / "tiger_leaves.jpg", 0.5, 0.35, None, "cta", None, None, None),
 ]
 
