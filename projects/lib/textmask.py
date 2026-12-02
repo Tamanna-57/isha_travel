@@ -20,7 +20,9 @@ def place(path, lift=None, prefer="top"):
     mk = Image.open(MASKS / (Path(path).stem + ".png")).convert("L").resize(im.size)
     sc = max(W / im.width, H / im.height); sw, sh = round(im.width * sc), round(im.height * sc)
     im, mk = im.resize((sw, sh), Image.LANCZOS), mk.resize((sw, sh), Image.BILINEAR)
-    m = np.asarray(mk).astype(np.float32) / 255; total = max((m > 0.45).sum(), 1)
+    m = np.asarray(mk).astype(np.float32) / 255
+    if 0.05 < m.max() < 0.95: m = np.clip(m / m.max(), 0, 1)        # faint cut-outs (e.g. crocodile in water): normalise
+    total = max((m > 0.45).sum(), 1)
     best = None
     for x in range(0, sw - W + 1, 8) or [0]:
         for y in range(0, sh - H + 1, 8) or [0]:
@@ -89,6 +91,14 @@ class Slide:
                 self.head_x = x
                 return y + blk
         raise AssertionError("no place for headline")
+
+    def headline_any(self, variants, **kw):
+        """try several line-break variants (wide first, then narrow stacked columns)"""
+        errs = []
+        for v in variants:
+            try: return self.headline(v, **kw)
+            except AssertionError as e: errs.append(str(e))
+        raise AssertionError("no place for headline (all variants)")
 
     def body(self, text_lines, fnt0, colour, near_y, gap=20, line_h=None, widths=(936, 660, 540, 440, 360, 300), wrap=True):
         """body text: never on the animal; tries full width, then narrower columns left/right, nearest to near_y;

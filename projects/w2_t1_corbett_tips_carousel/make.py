@@ -2,7 +2,7 @@
 v4 (Isha's voice notes 1 Dec): real full-bleed photos; text flows AROUND each animal and big headlines run BEHIND it
 (animal cut-out composited back on top), so no animal is ever covered or cut. Layout engine + checks: projects/lib/textmask.py.
 Facts: zone names; most zones closed ~15 Jun-15 Nov, Jhirna + Dhela open all year; official booking site
-corbettonline.uk.gov.in; gharials in the Ramganga; barking-deer alarm calls. Only Isha's own photos.
+corbettonline.uk.gov.in; gharials in the Ramganga; barking-deer alarm calls. Photos: Isha's own Corbett album (projects/isha_corbett_album, her iCloud link of 2 Dec).
 Usage: python make.py -> out/Corbett_tips_slide_1..8.png + out/Corbett_tips_carousel.pdf + out/contact_sheet.png"""
 import json, sys
 from pathlib import Path
@@ -15,43 +15,64 @@ A, B, BB = "Anton-Regular.ttf", "Poppins-Medium.ttf", "Poppins-SemiBold.ttf"
 f = TM.font
 N = 8
 
-def tip(path, num, head, body, k, lift=None, hsize=118):
-    s = TM.Slide(path, lift)
-    y = s.headline([(num, f(A, 120), MARI), (head, f(A, hsize), WHITE)])
-    s.body([body], f(B, 36), WHITE, y)
-    s.footer("@travelwithisha", f"{k}/{N}", f(BB, 28))
-    return s
+AL = ROOT / "projects/isha_corbett_album"       # Isha's iCloud album (2 Dec: "Use these")
+USED = set()
+
+ALL = ["misty_forest_tiger", "tiger_forest", "tiger_road_walk", "tiger_path", "tiger_toward", "tiger_in_leaves", "tiger_alert",
+       "tiger_looking_up", "tiger_leaves_up", "owlet_hollow", "crocodile_river", "monitor_lizard", "forest_track", "jeeps_tiger",
+       "tiger_grass", "tiger_grass_2", "tiger_close_walk", "tiger_closeup"]
+
+def first_ok(options, fn):
+    errs = []
+    for name in list(options) + [a for a in ALL if a not in options]:
+        if name in USED: continue
+        try:
+            s = fn(TM.Slide(AL / f"{name}.jpg")); s.render(); USED.add(name); s.photo = name; return s
+        except AssertionError as e: errs.append(f"{name}: {e}")
+    raise AssertionError("; ".join(errs))
+
+def tip(options, num, head, body, k, hsize=118):
+    def fn(s):
+        words = head.split(); half = (len(words) + 1) // 2
+        y = s.headline_any([[(num, f(A, 120), MARI), (head, f(A, hsize), WHITE)],
+                            [(num, f(A, 110), MARI), (" ".join(words[:half]), f(A, hsize), WHITE), (" ".join(words[half:]), f(A, hsize), WHITE)]])
+        s.body([body], f(B, 36), WHITE, y); s.footer("@travelwithisha", f"{k}/{N}", f(BB, 28)); return s
+    return first_ok(options, fn)
 
 def build():
-    out = []
-    s = TM.Slide(L1 / "tiger_road.jpg")
-    y = s.headline([("PLANNING YOUR FIRST", f(A, 92), WHITE), ("JIM CORBETT", f(A, 170), MARI), ("SAFARI?", f(A, 170), MARI)])
-    s.body(["Save this for your trip.", "Read this first."], f(BB, 30), WHITE, y)
-    out.append(s)
-    out.append(tip(ROOT / "projects/w1_l3_pov/broll/dawn_src.jpg", "01", "IT'S NOT ONE PARK.",
-                   "Corbett is split into safari zones: Dhikala, Bijrani, Jhirna, Dhela, Durga Devi and more. Each one feels like a different jungle.", 2))
-    out.append(tip(L1 / "kingfisher_moss.jpg", "02", "BOOK EARLY.",
-                   "Jeep permits per zone are limited and go fast. Book only on the official site: corbettonline.uk.gov.in", 3, lift=(1.45, 1.6)))
-    out.append(tip(T1 / "kite.jpg", "03", "CHECK THE SEASON.",
-                   "Most zones close for the monsoon, mid-June to mid-November. Jhirna and Dhela stay open all year.", 4, hsize=104))
-    out.append(tip(T1 / "duck.jpg", "04", "PACK FOR A COLD JEEP.",
-                   "Winter mornings in an open jeep are freezing. Layers, cap, gloves, a scarf for the dust.", 5, lift=(1.1, 1.05), hsize=96))
-    out.append(tip(T1 / "littlebird.jpg", "05", "LOOK BEYOND THE TIGER.",
-                   "Hundreds of kinds of birds, elephants, deer, even gharials in the Ramganga river.", 6, hsize=90))
-    out.append(tip(L1 / "jackal.jpg", "06", "LISTEN.",
-                   "A barking deer's alarm call often means a tiger or leopard is close. Engine off. Stay quiet. Wait.", 7))
-    s = TM.Slide(L1 / "misty_tiger.jpg")
-    y = s.headline([("WANT TO GO", f(A, 150), WHITE), ("WITH ME?", f(A, 170), MARI)])
-    s.body(["With @lostandfree this season.", "Comment SAFARI for the details."], f(B, 34), WHITE, y)
-    s.footer("@travelwithisha", f"{N}/{N}", f(BB, 28))
-    out.append(s)
+    def cover(s):
+        y = s.headline_any([
+            [("PLANNING YOUR FIRST", f(A, 92), WHITE), ("JIM CORBETT", f(A, 170), MARI), ("SAFARI?", f(A, 170), MARI)],
+            [("PLANNING", f(A, 84), WHITE), ("YOUR FIRST", f(A, 84), WHITE), ("JIM", f(A, 150), MARI), ("CORBETT", f(A, 150), MARI), ("SAFARI?", f(A, 150), MARI)]])
+        s.body(["Save this for your trip.", "Read this first."], f(BB, 30), WHITE, y); return s
+    def cta(s):
+        y = s.headline_any([
+            [("WANT TO GO", f(A, 150), WHITE), ("WITH ME?", f(A, 170), MARI)],
+            [("WANT", f(A, 130), WHITE), ("TO GO", f(A, 130), WHITE), ("WITH", f(A, 150), MARI), ("ME?", f(A, 150), MARI)]])
+        s.body(["I'm going with @lostandfree this season.", "Comment SAFARI for the details."], f(B, 34), WHITE, y)
+        s.footer("@travelwithisha", f"{N}/{N}", f(BB, 28)); return s
+    out = [first_ok(["tiger_road_walk", "tiger_path", "tiger_toward"], cover),
+           tip(["forest_track"], "01", "IT'S NOT ONE PARK.",
+               "Corbett is split into safari zones: Dhikala, Bijrani, Jhirna, Dhela, Durga Devi and more. Each one feels like a different jungle.", 2),
+           tip(["jeeps_tiger", "tiger_forest"], "02", "BOOK EARLY.",
+               "Jeep permits per zone are limited and go fast. Book only on the official site: corbettonline.uk.gov.in", 3),
+           tip(["tiger_forest", "misty_forest_tiger"], "03", "CHECK THE SEASON.",
+               "Most zones close for the monsoon, mid-June to mid-November. Jhirna and Dhela stay open all year.", 4, hsize=104),
+           tip(["tiger_grass", "tiger_grass_2", "tiger_close_walk", "misty_forest_tiger"], "04", "PACK FOR A COLD JEEP.",
+               "Winter mornings in an open jeep are freezing. Layers, cap, gloves, a scarf for the dust.", 5, hsize=96),
+           tip(["owlet_hollow", "crocodile_river"], "05", "LOOK BEYOND THE TIGER.",
+               "Hundreds of kinds of birds, elephants, deer, even gharials in the Ramganga river.", 6, hsize=90),
+           tip(["tiger_in_leaves", "tiger_alert"], "06", "LISTEN.",
+               "A barking deer's alarm call often means a tiger or leopard is close. Engine off. Stay quiet. Wait.", 7),
+           first_ok(["tiger_toward", "tiger_path", "tiger_alert"], cta)]
     imgs, rep = [], {}
     for k, s in enumerate(out, 1):
-        im = s.render(); im.save(P / f"out/Corbett_tips_slide_{k}.png"); imgs.append(im); rep[k] = s.report
+        im = s.render(); im.save(P / f"out/Corbett_tips_slide_{k}.png"); imgs.append(im)
+        rep[k] = dict(photo=s.photo, **{a: (float(b) if not isinstance(b, str) else b) for a, b in s.report.items()})
     imgs[0].save(P / "out/Corbett_tips_carousel.pdf", save_all=True, append_images=imgs[1:], resolution=150)
     sheet = Image.new("RGB", (270 * N, 338)); [sheet.paste(i.resize((270, 338)), (270 * j, 0)) for j, i in enumerate(imgs)]
     sheet.save(P / "out/contact_sheet.png"); (P / "out/layout_report.json").write_text(json.dumps(rep, indent=1))
-    print("8 slides + pdf · checks passed ·", rep)
+    for k, r in rep.items(): print(k, r)
 
 if __name__ == "__main__":
     build()

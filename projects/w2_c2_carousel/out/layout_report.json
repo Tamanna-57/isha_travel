@@ -1,47 +1,50 @@
 {
  "1": {
-  "photo": "tiger_road.jpg",
+  "photo": "tiger_toward.jpg",
   "crop_loss": 0.0,
-  "headline_hidden": 0.084,
+  "headline_hidden": 0.025,
   "headline_scale": 0.76
  },
  "2": {
-  "photo": "misty_tiger.jpg",
+  "photo": "misty_forest_tiger.jpg",
   "crop_loss": 0.0,
   "headline_hidden": 0.0,
   "headline_scale": 1.0
  },
  "3": {
-  "photo": "dawn_src.jpg",
-  "crop_loss": 0.0,
+  "photo": "tiger_forest.jpg",
+  "crop_loss": 0.0065,
   "headline_hidden": 0.0,
   "headline_scale": 1.0
  },
  "4": {
-  "photo": "kite.jpg",
-  "crop_loss": 0.0,
+  "photo": "crocodile_river.jpg",
+  "crop_loss": 0.0018,
   "headline_hidden": 0.0,
   "headline_scale": 1.0
  },
  "5": {
-  "photo": "littlebird.jpg",
+  "photo": "forest_track.jpg",
   "crop_loss": 0.0,
   "headline_hidden": 0.0,
   "headline_scale": 1.0
  },
  "6": {
-  "photo": "jackal.jpg",
-  "crop_loss": 0.0077,
+  "photo": "tiger_road_walk.jpg",
+  "crop_loss": 0.0,
   "headline_hidden": 0.0,
   "headline_scale": 1.0
  },
  "7": {
-  "photo": "kingfisher_moss.jpg",
+  "photo": "tiger_in_leaves.jpg",
   "crop_loss": 0.0,
   "headline_hidden": 0.0,
   "headline_scale": 1.0
  },
  "8": {
-  "photo": "nightjar.jpg (whole, on its own black edges)"
+  "photo": "monitor_lizard.jpg",
+  "crop_loss": 0.0077,
+  "headline_hidden": 0.006,
+  "headline_scale": 1.0
  }
 }
