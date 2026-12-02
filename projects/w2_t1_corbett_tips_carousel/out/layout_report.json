@@ -1,50 +1,50 @@
 {
  "1": {
-  "photo": "tiger_road_walk",
+  "photo": "p_tiger_road",
   "crop_loss": 0.0,
-  "headline_hidden": 0.039,
-  "headline_scale": 0.66
+  "headline_hidden": 0.035,
+  "headline_scale": 0.88
  },
  "2": {
-  "photo": "forest_track",
+  "photo": "p_misty_forest_tiger",
   "crop_loss": 0.0,
   "headline_hidden": 0.0,
   "headline_scale": 1.0
  },
  "3": {
-  "photo": "tiger_forest",
-  "crop_loss": 0.0065,
+  "photo": "p_tiger_forest",
+  "crop_loss": 0.0069,
   "headline_hidden": 0.0,
   "headline_scale": 1.0
  },
  "4": {
-  "photo": "misty_forest_tiger",
+  "photo": "p_tiger_toward",
+  "crop_loss": 0.0,
+  "headline_hidden": 0.025,
+  "headline_scale": 0.88
+ },
+ "5": {
+  "photo": "p_tiger_in_leaves",
   "crop_loss": 0.0,
   "headline_hidden": 0.0,
   "headline_scale": 1.0
  },
- "5": {
-  "photo": "tiger_toward",
-  "crop_loss": 0.0,
-  "headline_hidden": 0.149,
-  "headline_scale": 0.88
- },
  "6": {
-  "photo": "owlet_hollow",
+  "photo": "p_owlet_hollow",
   "crop_loss": 0.0,
   "headline_hidden": 0.0,
   "headline_scale": 1.0
  },
  "7": {
-  "photo": "tiger_in_leaves",
-  "crop_loss": 0.0,
+  "photo": "p_tiger_leaves_up",
+  "crop_loss": 0.0097,
   "headline_hidden": 0.0,
   "headline_scale": 1.0
  },
  "8": {
-  "photo": "tiger_leaves_up",
-  "crop_loss": 0.0097,
-  "headline_hidden": 0.034,
-  "headline_scale": 0.76
+  "photo": "p_littlebird",
+  "crop_loss": 0.0,
+  "headline_hidden": 0.0,
+  "headline_scale": 1.0
  }
 }
